@@ -1,0 +1,11 @@
+UPDATED
+backend/app/api/routes/chat.py
+backend/app/orchestrators/chat_orchestrator.py
+backend/app/schemas/chat.py
+mobile/src/services/api.ts
+mobile/src/types/finance.ts
+mobile/src/features/chat/screens/NemoChatScreen.tsx
+
+NEW
+backend/app/repositories/chat_repository.py
+supabase/migrations/20261220_chat_history.sql

@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "Nemo",
+    "slug": "nemo-finance",
+    "scheme": "nemo",
+    "version": "1.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "plugins": [
+      "expo-router",
+      "expo-document-picker",
+      "expo-asset",
+      "expo-font"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}

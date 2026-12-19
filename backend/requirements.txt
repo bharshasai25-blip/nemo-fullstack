@@ -1,0 +1,10 @@
+fastapi==0.115.12
+uvicorn[standard]==0.34.0
+supabase==2.15.1
+python-dotenv==1.0.1
+pydantic-settings==2.8.1
+python-multipart==0.0.20
+google-genai==1.7.0
+langgraph>=0.2.70,<1.0
+pypdf==5.1.0
+tzdata>=2024.1

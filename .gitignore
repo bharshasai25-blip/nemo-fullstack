@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+node_modules/
+.expo/
+dist/
+build/
+coverage/
+.DS_Store
+# Local editor settings
+.vscode/
+
+# Sample financial documents
+samples/
