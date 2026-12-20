@@ -3,6 +3,7 @@
     "name": "Nemo",
     "slug": "nemo-finance",
     "scheme": "nemo",
+    "android": {"package": "com.harsha001s.nemofinance"},
     "version": "1.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
@@ -14,6 +15,15 @@
     ],
     "experiments": {
       "typedRoutes": false
-    }
+    },
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "120675c8-16b7-46c0-817d-c90ad4d54d36"
+      }
+    },
+    "owner": "harsha001s-team"
   }
 }
