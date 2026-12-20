@@ -38,7 +38,15 @@ export default function StatementUploadScreen() {
       {error ? <View accessibilityRole="alert" style={styles.errorBox}><Text style={styles.errorText}>{error}</Text></View> : null}
       <PrimaryButton title="Extract and review transactions" onPress={upload} loading={busy} disabled={!file || busy} style={styles.button}/>
       <PrimaryButton title="Cancel" variant="ghost" onPress={() => router.back()}/>
-      <Text style={styles.note}>PDFs must contain selectable text. Scanned image-only PDFs are not supported yet. Review every extracted row against your original statement.</Text>
+      <View style={styles.infoBox}>
+        <Text style={styles.infoTitle}>Important: PDF upload requirements</Text>
+        <Text style={styles.infoText}>
+          PDF uploads work with supported text-based bank statements. Scanned PDFs and some bank formats may not work. For better compatibility, upload a CSV file.
+        </Text>
+        <Text style={styles.infoReminder}>
+          Always review extracted transactions against your original statement before importing.
+        </Text>
+      </View>
     </Screen>
   );
 }
@@ -51,5 +59,27 @@ const styles = StyleSheet.create({
   errorBox: { backgroundColor: colors.dangerSoft, borderWidth: 1, borderColor: colors.danger, borderRadius: 12, padding: 12, marginTop: 14 },
   errorText: { color: colors.danger, fontSize: 12, lineHeight: 18, fontWeight: '600' },
   button: { marginTop: 20, marginBottom: 10 },
-  note: { color: colors.textTertiary, fontSize: 10, lineHeight: 15, textAlign: 'center', marginTop: 18 },
+  infoBox: {
+  backgroundColor: colors.surface,
+  borderWidth: 1,
+  borderColor: colors.border,
+  borderRadius: 12,
+  padding: 14,
+  marginTop: 18,
+  marginBottom: 12,},
+  infoTitle: {
+   color: colors.text,
+   fontSize: 13,
+   fontWeight: '800',
+   marginBottom: 7,} ,
+  infoText: {
+   color: colors.textSecondary,
+   fontSize: 12,
+   lineHeight: 19,},
+  infoReminder: {
+   color: colors.text,
+   fontSize: 12,
+   lineHeight: 19,
+   fontWeight: '600',
+   marginTop: 9,},
 });
