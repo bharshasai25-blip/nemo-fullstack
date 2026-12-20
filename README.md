@@ -10,6 +10,8 @@ Instead of relying on AI for financial calculations, Nemo uses Python-based serv
 
 **Try Nemo:** https://nemo-frontend-red.vercel.app
 
+**Download Android APK:** https://expo.dev/accounts/harsha001s-team/projects/nemo-finance/builds/55c90200-6a5a-4d34-acc3-3598faf6c432?utm_source=chatgpt.com
+
 **Backend API:** https://nemo-backend-y1m9.onrender.com
 
 **API Documentation:** https://nemo-backend-y1m9.onrender.com/docs
