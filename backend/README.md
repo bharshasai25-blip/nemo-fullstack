@@ -1,301 +1,358 @@
-# Nemo – AI-Powered Personal Finance Companion
+# Nemo Backend – FastAPI & AI Workflow
 
-**Take control of your finances with a little help from AI.**
+The backend of **Nemo**, an AI-powered personal finance companion, is built with Python and FastAPI. It handles authentication, financial data operations, statement processing, and AI-powered conversations.
 
-Nemo is an AI-powered personal finance application designed to help users understand their spending, manage budgets, track savings goals, and make sense of their financial activity through natural conversations.
+The architecture separates API handling, application orchestration, business logic, data access, and AI workflows. This makes the codebase easier to maintain and extend as the application grows.
 
-Instead of relying on AI for financial calculations, Nemo uses Python-based services to calculate financial information and passes verified results to Gemini to generate clear, helpful explanations.
+## Architecture Overview
 
-## 🚀 Live Application
+Nemo follows a layered backend architecture:
 
-**Try Nemo:** https://nemo-frontend-red.vercel.app
+```text
+                  Mobile Application
+                          |
+                          v
+                    FastAPI Routes
+                          |
+                          v
+                     Orchestrators
+                          |
+                          v
+                       Services
+                (Business Logic)
+                          |
+                          v
+                     Repositories
+                          |
+                          v
+                  Supabase PostgreSQL
+                    and Storage
+```
 
-**Backend API:** https://nemo-backend-y1m9.onrender.com
+Each layer has a specific responsibility:
 
-**API Documentation:** https://nemo-backend-y1m9.onrender.com/docs
-
-Create an account or sign in to explore the application.
-
-*Note: The free backend hosting may take a little time to respond after a period of inactivity.*
-
-## ✨ What Nemo Can Do
-
-- **Personal Finance Dashboard:** View an overview of your financial activity.
-- **Transaction Management:** Add, view, and manage income and expenses.
-- **Budget Tracking:** Create budgets and monitor spending.
-- **Savings Goals:** Set savings goals and track your progress.
-- **Bank Statement Import:** Upload PDF or CSV statements, review extracted transactions, and confirm which records to import.
-- **AI Financial Assistant:** Ask questions about your financial activity and receive explanations based on your verified financial data.
-- **Chat History:** Retrieve previous conversations stored in the database.
-
-### Sample Bank Statements
-
-You can find synthetic sample statements in the repository to explore the statement-import functionality:
-
-- [Sample CSV statement](samples/nemo_sample_bank_statement.csv)
-- [Sample PDF statement](samples/nemo_sample_bank_statement.pdf)
-
-These are fictional test documents and do not contain real banking information.
-
-## 🛠️ Technology Stack
-
-| Area | Technologies |
+| Layer | Responsibility |
 |---|---|
-| Frontend | React Native, Expo, TypeScript |
-| Backend | Python, FastAPI |
-| Database | Supabase PostgreSQL |
-| Authentication | Supabase Auth |
-| File Storage | Supabase Storage |
-| AI Model | Google Gemini |
-| AI Workflow | LangGraph |
-| Deployment | Vercel, Render |
+| API Routes | Handle HTTP requests, responses, validation flow, and authentication dependencies. |
+| Schemas | Define and validate request and response data using Pydantic. |
+| Orchestrators | Coordinate application use cases and connect the required services and repositories. |
+| Services | Implement business rules, financial calculations, and application logic. |
+| Repositories | Handle database queries and persistence operations. |
+| Core | Manage configuration, database clients, authentication, and shared infrastructure. |
+| AI | Contains the LangGraph workflow and AI-related components. |
 
-## 🏗️ How Nemo Works
+## AI Conversation Architecture
 
-Nemo separates financial calculations, application logic, data persistence, and AI-generated explanations.
+Nemo uses **LangGraph** to manage its AI conversation workflow and **Google Gemini** to generate natural-language responses.
 
-### Backend Architecture
-
-```text
-React Native / Expo App
-          |
-          v
-     FastAPI Routes
-          |
-          v
-     Orchestrators
-          |
-          v
-       Services
-  (Business Logic and
- Financial Calculations)
-          |
-          v
-     Repositories
-          |
-          v
-  Supabase PostgreSQL
-     and Storage
-```
-
-### AI Conversation Workflow
+The workflow retrieves relevant financial information before generating a response. This allows the AI assistant to explain the user's financial activity using application data rather than relying only on general model knowledge.
 
 ```text
-User Question
-      |
-      v
+User Message
+     |
+     v
 FastAPI Chat Endpoint
-      |
-      v
+     |
+     v
 Chat Orchestrator
-      |
-      v
+     |
+     v
 LangGraph Workflow
-      |
-      v
+     |
+     v
 Load Verified Financial Context
-      |
-      v
+     |
+     v
 Gemini Response Generation
-      |
-      v
-Helpful Financial Explanation
+     |
+     v
+Return Response to User
 ```
 
-### Key Design Decisions
+### Key Components
 
-- **Separation of responsibilities:** API routes handle HTTP requests, orchestrators coordinate application workflows, services contain business logic, and repositories manage database operations.
-- **Custom Python orchestration:** Standard application workflows use Python classes and functions instead of introducing an unnecessary workflow framework.
-- **LangGraph for AI workflows:** LangGraph manages the conversational workflow and provides room for future routing, tool calls, clarification, and approval steps.
-- **Gemini for explanations:** Gemini is used to interpret verified financial context and generate natural-language responses.
-- **Deterministic financial calculations:** Calculations are performed by Python services rather than delegated to the LLM. This helps keep financial results consistent and verifiable.
-- **Supabase persistence:** PostgreSQL stores application data and chat history, while Supabase Storage handles uploaded statements.
+- **Chat API:** Receives user messages and handles the authenticated request.
+- **Chat Orchestrator:** Coordinates the conversation workflow and related application operations.
+- **LangGraph:** Defines and executes the AI conversation workflow.
+- **Financial Context Retrieval:** Loads relevant financial information for the conversation.
+- **Gemini:** Generates explanations and responses using the supplied context.
+- **Chat Repository:** Stores and retrieves conversation history from Supabase.
 
-## 📂 Project Structure
+### Why LangGraph?
+
+LangGraph is used specifically for the AI conversation workflow, where the processing steps may evolve to include routing, tool calls, clarification, and human approval.
+
+It is not used for every backend operation. Standard application workflows are handled using ordinary Python classes and functions, avoiding unnecessary framework complexity.
+
+### Why Gemini?
+
+Gemini is used for natural-language understanding and response generation. It does not independently calculate financial totals or determine transaction balances.
+
+Financial calculations are performed by deterministic Python services. The resulting information is then provided to Gemini as context for explanations.
+
+## Application Workflows
+
+### 1. Financial Data Management
+
+The backend supports operations involving:
+
+- User financial profiles
+- Income and expense transactions
+- Budget creation and tracking
+- Savings goals
+- Dashboard summaries
+
+API routes receive requests, orchestrators coordinate the required operations, services implement the business rules, and repositories communicate with Supabase.
+
+### 2. Bank Statement Processing
+
+Nemo supports importing PDF and CSV bank statements.
+
+The statement-processing workflow follows this general sequence:
 
 ```text
-nemo-fullstack/
-│
-├── backend/
-│   ├── app/
-│   │   ├── main.py
-│   │   ├── core/
-│   │   ├── api/
-│   │   │   └── routes/
-│   │   ├── schemas/
-│   │   ├── orchestrators/
-│   │   ├── services/
-│   │   ├── repositories/
-│   │   ├── ai/
-│   │   └── utils/
-│   ├── tests/
-│   └── requirements.txt
-│
-├── mobile/
-│   ├── app/
-│   ├── src/
-│   ├── lib/
-│   └── package.json
-│
-├── samples/
-│   ├── nemo_sample_bank_statement.csv
-│   └── nemo_sample_bank_statement.pdf
-│
-└── supabase/
-    ├── schema.sql
-    └── migrations/
+Upload PDF / CSV
+       |
+       v
+File Validation
+       |
+       v
+Statement Extraction
+       |
+       v
+Transaction Parsing
+       |
+       v
+Duplicate Screening
+       |
+       v
+Stage Extracted Transactions
+       |
+       v
+User Reviews Transactions
+       |
+       v
+Confirm Selected Records
+       |
+       v
+Save to Transactions Table
 ```
 
-## ⚙️ Run Locally
+The review step ensures that extracted records are not automatically imported without user confirmation.
 
-### Prerequisites
+**Current parsing limitations:**
 
-- Python 3.11 or newer
-- Node.js and npm
-- A Supabase project
-- A Google Gemini API key
+- PDF extraction supports digitally generated PDFs containing selectable text.
+- Scanned image-only PDFs and OCR are not currently supported.
+- PDF parsing depends on the statement layout and supported formats.
+- CSV is an alternative when a PDF cannot be parsed reliably.
+- Extracted transactions should be checked against the original statement before importing.
 
-### 1. Clone the Repository
+## Database and Storage
 
-```bash
-git clone https://github.com/bharshasai25-blip/nemo-fullstack.git
-cd nemo-fullstack
-```
+Nemo uses Supabase as its backend data platform.
 
-### 2. Set Up the Backend
+| Component | Purpose |
+|---|---|
+| Supabase PostgreSQL | Stores profiles, transactions, budgets, savings goals, statement records, and chat history. |
+| Supabase Auth | Handles user authentication and access tokens. |
+| Supabase Storage | Stores uploaded bank statements in a private bucket. |
 
-```bash
-cd backend
-python -m venv .venv
-```
+Database access is handled through the repository layer.
 
-Activate the environment:
+Authenticated user identity is used to scope financial data operations. Row Level Security (RLS) policies should be reviewed and tested to ensure users cannot access another user's information.
 
-**Windows PowerShell**
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
+## API Endpoints
 
-**macOS/Linux**
-```bash
-source .venv/bin/activate
-```
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-Create your environment file:
-
-```powershell
-copy .env.example .env
-```
-
-Add your Supabase project URL, Supabase anon key, service-role key, and Gemini API key to `.env`.
-
-Start the backend:
-
-```bash
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
-```
-
-The backend will be available at:
-
-`http://localhost:8000`
-
-API documentation:
-
-`http://localhost:8000/docs`
-
-### 3. Set Up the Frontend
-
-Open another terminal:
-
-```bash
-cd mobile
-npm install
-```
-
-Create your local environment file using `.env.example` and configure:
-
-- `EXPO_PUBLIC_SUPABASE_URL`
-- `EXPO_PUBLIC_SUPABASE_ANON_KEY`
-- `EXPO_PUBLIC_API_URL=http://localhost:8000`
-
-Start the Expo web application:
-
-```bash
-npx expo start --web
-```
-
-The frontend will be available at:
-
-`http://localhost:8081`
-
-## 🗄️ Supabase Configuration
-
-For a fresh Supabase project:
-
-1. Run `supabase/schema.sql`.
-2. Apply the required migrations in `supabase/migrations/`.
-3. Create a private Storage bucket named `bank-statements`.
-4. Configure and verify Row Level Security (RLS) policies.
-5. Ensure backend database operations are scoped to the authenticated user's ID.
-
-Never expose the Supabase service-role key in the frontend or commit environment files to GitHub.
-
-## 🔌 API Endpoints
+All application endpoints under `/api/*` require a valid Supabase access token.
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/health` | Backend health check |
+| GET | `/health` | Health check |
 | GET, PUT | `/api/profile` | Retrieve and update profile |
-| GET, POST, DELETE | `/api/transactions` | Manage transactions |
-| GET | `/api/dashboard` | Retrieve dashboard data |
+| GET, POST, DELETE | `/api/transactions` | Retrieve, create, and delete transactions |
+| GET | `/api/dashboard` | Retrieve financial dashboard data |
 | GET, POST | `/api/budgets` | Retrieve and create budgets |
 | GET, POST | `/api/goals` | Retrieve and create savings goals |
-| POST | `/api/statements/upload` | Upload and extract a statement |
-| GET | `/api/statements/{statement_id}` | Retrieve staged transactions |
+| POST | `/api/statements/upload` | Upload and extract a bank statement |
+| GET | `/api/statements/{statement_id}` | Retrieve staged statement data |
 | POST | `/api/statements/{statement_id}/confirm` | Confirm selected transactions |
 | POST | `/api/statements/{statement_id}/ignore` | Discard a pending statement |
-| POST | `/api/chat` | Send a message to Nemo |
-| GET | `/api/chat/history` | Retrieve saved chat history |
+| POST | `/api/chat` | Send a message to the AI assistant |
+| GET | `/api/chat/history` | Retrieve saved conversation history |
 
-All `/api/*` endpoints require a valid Supabase access token:
+### Authentication
+
+Protected endpoints use the Supabase access token:
 
 ```http
 Authorization: Bearer <Supabase access token>
 ```
 
-## ⚠️ Current Limitations
+The backend validates the authenticated user and uses their identity when accessing financial records.
 
-Nemo is an evolving project, and some capabilities are still being improved.
+## Backend Project Structure
 
-- PDF extraction supports digitally generated, text-based statements in supported formats. Scanned PDFs and OCR are not currently supported.
-- PDF parsing depends on the bank's statement layout. CSV is a useful alternative when a PDF cannot be parsed reliably.
-- Extracted transactions should always be reviewed against the original statement before importing.
-- Transaction editing is not currently available through a dedicated API endpoint.
-- The LangGraph workflow currently uses an in-memory `MemorySaver` checkpointer, so graph checkpoint state does not survive backend restarts. Chat history is stored separately in Supabase.
-- Production hardening still requires further work, including expanded automated tests, RLS verification, rate limiting, upload security checks, and durable graph checkpointing.
+```text
+backend/
+│
+├── app/
+│   ├── main.py
+│   │
+│   ├── core/
+│   │   ├── config.py
+│   │   ├── database.py
+│   │   └── authentication.py
+│   │
+│   ├── api/
+│   │   ├── dependencies.py
+│   │   └── routes/
+│   │
+│   ├── schemas/
+│   │
+│   ├── orchestrators/
+│   │
+│   ├── services/
+│   │
+│   ├── repositories/
+│   │
+│   ├── ai/
+│   │
+│   └── utils/
+│
+├── tests/
+├── requirements.txt
+├── .env.example
+└── README.md
+```
 
-## 🔐 Security Notes
+*The structure above represents the main architectural organization; individual files may vary as the project evolves.*
 
-- Environment files containing credentials are excluded from Git.
-- The Supabase service-role key is used only by the backend.
-- The frontend uses the Supabase anon/publishable key.
-- Uploaded bank statements are stored in a private Supabase Storage bucket.
-- Financial data access should remain scoped to the authenticated user.
+## Technology Stack
 
-## 📌 Future Improvements
+| Technology | Usage |
+|---|---|
+| Python | Backend development and financial business logic |
+| FastAPI | REST API framework |
+| Pydantic | Request and data validation |
+| Supabase | Database, authentication, and file storage |
+| PostgreSQL | Relational data persistence |
+| Google Gemini | AI response generation |
+| LangGraph | AI conversation workflow orchestration |
+| Uvicorn | ASGI server |
 
-- Broader bank statement format support.
-- Improved transaction editing and management.
-- More advanced AI conversation capabilities.
-- Durable LangGraph checkpointing.
-- Expanded automated testing and production security controls.
+## Local Setup
+
+### Prerequisites
+
+- Python 3.11 or newer
+- A Supabase project
+- Google Gemini API key
+
+### 1. Create a Virtual Environment
+
+Run from the `backend` directory:
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+On macOS/Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+### 2. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Configure Environment Variables
+
+Create a local `.env` file:
+
+```powershell
+copy .env.example .env
+```
+
+Configure the required variables:
+
+```env
+SUPABASE_URL=your_supabase_project_url
+SUPABASE_ANON_KEY=your_supabase_anon_key
+SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
+
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=your_configured_gemini_model
+```
+
+Never commit `.env` or expose the Supabase service-role key in the frontend.
+
+### 4. Run the Backend
+
+```bash
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+```
+
+Backend URL:
+
+`http://localhost:8000`
+
+Interactive API documentation:
+
+`http://localhost:8000/docs`
+
+## Supabase Configuration
+
+For a new Supabase project:
+
+1. Run `../supabase/schema.sql`.
+2. Apply the required migrations from `../supabase/migrations/`.
+3. Create a private Storage bucket named `bank-statements`.
+4. Verify database grants and RLS policies.
+5. Test that authenticated users can only access their own financial records.
+
+For an existing Nemo project, apply only migrations that have not already been executed.
+
+## Deployment
+
+The backend is deployed on **Render**.
+
+- Hosting: Render
+- Framework: FastAPI
+- Server: Uvicorn
+- Database: Supabase PostgreSQL
+- AI provider: Google Gemini
+
+**Live backend:** https://nemo-backend-y1m9.onrender.com
+
+**API documentation:** https://nemo-backend-y1m9.onrender.com/docs
+
+Health check:
+
+`https://nemo-backend-y1m9.onrender.com/health`
+
+## Current Limitations and Future Improvements
+
+Nemo's backend is an evolving project. Areas for further improvement include:
+
+- Adding a dedicated transaction-edit endpoint.
+- Supporting more bank statement formats.
+- Improving automated tests and integration coverage.
+- Introducing durable LangGraph checkpointing instead of relying on the in-memory `MemorySaver`.
+- Expanding production monitoring and error handling.
+- Adding rate limiting and stronger upload security checks.
+- Reviewing and strengthening RLS policies and user-data isolation.
+- Defining explicit chat-history retention and privacy policies.
 
 ---
 
-**Nemo is an ongoing project focused on combining reliable financial processing with conversational AI to make personal finance easier to understand.**
+**Nemo Backend** – Built with FastAPI, Supabase, LangGraph, and Google Gemini.
