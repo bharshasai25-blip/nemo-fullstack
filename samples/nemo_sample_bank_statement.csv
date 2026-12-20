@@ -1,0 +1,16 @@
+Date,Narration,Reference,Debit,Credit,Balance
+01 Nov 2026,Monthly salary - Acme Technologies,SAL-011126,,50000.00,75000.00
+02 Nov 2026,Groceries - FreshMart Supermarket,UPI-021126-01,3450.00,,71550.00
+03 Nov 2026,House rent - November,NEFT-031126-02,12000.00,,59550.00
+04 Nov 2026,Restaurant - Green Leaf Cafe,UPI-041126-03,850.00,,58700.00
+06 Nov 2026,Electricity bill - City Power,BBPS-061126-04,1600.00,,57100.00
+08 Nov 2026,Cab ride - CityRide,UPI-081126-05,720.00,,56380.00
+10 Nov 2026,Pharmacy - WellCare Medicals,UPI-101126-06,540.00,,55840.00
+12 Nov 2026,Online shopping - ShopKart,UPI-121126-07,2499.00,,53341.00
+14 Nov 2026,Cashback received - ShopKart,CB-141126-08,,125.00,53466.00
+16 Nov 2026,Mobile and internet bill,BBPS-161126-09,999.00,,52467.00
+18 Nov 2026,Monthly streaming subscription,CARD-181126-10,299.00,,52168.00
+20 Nov 2026,Transfer to savings account,IMPS-201126-11,5000.00,,47168.00
+24 Nov 2026,Refund - returned item,REF-241126-12,,1250.00,48418.00
+27 Nov 2026,ATM cash withdrawal,ATM-271126-13,2000.00,,46418.00
+29 Nov 2026,Groceries - Daily Needs Store,UPI-291126-14,1780.00,,44638.00

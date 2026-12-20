@@ -12,6 +12,3 @@ coverage/
 .DS_Store
 # Local editor settings
 .vscode/
-
-# Sample financial documents
-samples/
